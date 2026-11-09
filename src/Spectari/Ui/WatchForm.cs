@@ -123,7 +123,8 @@ public sealed class WatchForm : Form
                 Browser.Open(e.Uri);
             };
             // The page's Find-streams button asks us to search (the probing
-            // needs the tailscale CLI, which the page can't run).
+            // needs the tailscale CLI, which the page can't run). Its pin
+            // button owns the remembered on-top choice and sends it here.
             _web.CoreWebView2.WebMessageReceived += (_, e) =>
             {
                 try
@@ -131,6 +132,9 @@ public sealed class WatchForm : Form
                     using var doc = JsonDocument.Parse(e.WebMessageAsJson);
                     if (doc.RootElement.TryGetProperty("find", out JsonElement _))
                         _ = FindStreamsAsync(automatic: false);
+                    if (doc.RootElement.TryGetProperty("pin", out JsonElement pin)
+                        && pin.ValueKind is JsonValueKind.True or JsonValueKind.False)
+                        TopMost = pin.GetBoolean();
                 }
                 catch { /* page messages are untrusted; ignore malformed ones */ }
             };

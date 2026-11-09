@@ -29,6 +29,8 @@
   header .spacer { flex: 1; }
   header .ghost { background: #1d2026; border: 1px solid #2e333b; color: #9aa1ab; }
   header .ghost:hover { background: #242830; color: #e6e8eb; }
+  #pinBtn:not(.on) { filter: grayscale(1); opacity: 0.6; }
+  #pinBtn.on { border-color: #4f9cf9; }
   /* Second header row: tailnet discovery. Only shown inside the app's Watch
      window - the probing runs natively (tailscale CLI), results are pushed in. */
   #finder { flex-basis: 100%; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -84,6 +86,7 @@
   <button id="layoutBtn" class="ghost" title="Switch between side-by-side and stacked streams">Stack vertically</button>
   <button id="hideBtn" class="ghost" title="Hide this bar">Hide bar</button>
   <button id="chimeBtn" class="ghost" title="Go-live chime on/off">&#128276;</button>
+  <button id="pinBtn" class="ghost" title="Keep this window on top of other windows">&#128204;</button>
   <div id="finder">
     <button id="findBtn" class="ghost" title="Search the tailnet for live streams">&#8635; Find streams</button>
     <span id="findStatus" class="hint"></span>
@@ -430,11 +433,23 @@ applyBarVisibility();
 // the host to search; the host pushes results back via setFoundStreams.
 const finder = document.getElementById("finder");
 const findStatus = document.getElementById("findStatus");
+// Pin on top: the window is the app's, so the page keeps the remembered
+// choice and tells the host on load and on every toggle. Absent = off.
+const PIN_KEY = "spectari_grid_pin";
+const pinBtn = document.getElementById("pinBtn");
+function pinned() { return localStorage.getItem(PIN_KEY) === "1"; }
+function applyPin() {
+  pinBtn.classList.toggle("on", pinned());
+  window.chrome.webview.postMessage({ pin: pinned() });
+}
 if (window.chrome?.webview) {
   document.getElementById("findBtn").onclick = () =>
     window.chrome.webview.postMessage({ find: true });
+  pinBtn.onclick = () => { localStorage.setItem(PIN_KEY, pinned() ? "0" : "1"); applyPin(); };
+  applyPin();
 } else {
   finder.style.display = "none";
+  pinBtn.style.display = "none";
 }
 window.setFoundStreams = function (streams, status) {
   for (const b of finder.querySelectorAll("button.found")) b.remove();
