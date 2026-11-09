@@ -92,7 +92,7 @@
     <span id="findStatus" class="hint"></span>
   </div>
 </header>
-<div id="showBar" title="Show the add-stream bar">&#9776; add streams</div>
+<div id="showBar" title="Show the top bar">&#9776; show bar</div>
 <div id="grid"></div>
 <div id="empty">No streams added yet.<br>Paste each stream link above once and it will stick around.</div>
 
@@ -414,7 +414,7 @@ function move(tile, dir) {
   fixSpans();
 }
 
-// The add-stream bar can be tucked away while watching; the faint chip
+// The top bar can be tucked away while watching; the faint chip
 // top-right brings it back. Remembered per browser like the stream list.
 const headerEl = document.querySelector("header");
 const showBar = document.getElementById("showBar");
