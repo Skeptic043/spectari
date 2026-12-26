@@ -58,6 +58,7 @@ public sealed class WatchForm : Form
 
         Controls.Add(_web);
         Controls.Add(_fallback);
+        DisplayScaling.Apply(this);
 
         _discoveryTimer.Tick += (_, _) => _ = FindStreamsAsync(automatic: true);
         FormClosed += (_, _) => StopDiscovery();

@@ -258,6 +258,7 @@ public sealed class MainForm : Form
         _updateBanner = new UpdateBanner(_updateFlow, menuBar);
         _updateBanner.Dismissed += SaveSettings;
         Controls.Add(_updateBanner);
+        DisplayScaling.Apply(this);
         _captureDeviceChanges = new CaptureDeviceChangeMonitor();
         _captureDeviceChanges.DevicesChanged += RefreshCaptureDevicesFromNotification;
 
@@ -692,7 +693,7 @@ public sealed class MainForm : Form
         _sourceGroup.SuspendLayout();
         _rbCaptureDevice.Visible = visible;
         _captureDeviceCombo.Visible = visible;
-        _sourceGroup.Height = SourceGroupExpandedHeight -
+        _sourceGroup.Height = LogicalToDeviceUnits(SourceGroupExpandedHeight) -
             (visible ? 0 : PickerRowHeight(_captureDeviceCombo));
         if (visible)
         {

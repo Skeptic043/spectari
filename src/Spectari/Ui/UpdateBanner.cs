@@ -107,7 +107,7 @@ internal sealed class UpdateBanner : Panel
     private void Place()
     {
         if (Parent is null) return;
-        SetBounds(0, _above.Bottom, Parent.ClientSize.Width, BarHeight);
+        SetBounds(0, _above.Bottom, Parent.ClientSize.Width, LogicalToDeviceUnits(BarHeight));
     }
 
     private async Task InstallAsync()

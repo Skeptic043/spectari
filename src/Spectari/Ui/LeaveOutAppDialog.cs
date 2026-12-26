@@ -63,5 +63,6 @@ internal sealed class LeaveOutAppDialog : Form
         CancelButton = cancel;
         DarkTheme.ApplyToDialog(this);
         ok.BackColor = AccentDark;
+        DisplayScaling.Apply(this);
     }
 }

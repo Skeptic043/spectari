@@ -42,6 +42,7 @@ internal sealed class UpdateProgressDialog : Form
         Controls.Add(_cancel);
         Controls.Add(_bar);
         Controls.Add(_status);
+        DisplayScaling.Apply(this);
     }
 
     internal bool WasCanceled => _cts.IsCancellationRequested;

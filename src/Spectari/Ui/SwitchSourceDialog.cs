@@ -16,7 +16,7 @@ internal sealed record SwitchSourceChoice(int PresetIndex, string? BitrateTier);
 /// </summary>
 internal sealed class SwitchSourceDialog : Form
 {
-    private const int ExpandedHeight = 272;
+    private static readonly Size ExpandedSize = new(480, 272);
 
     private readonly SourceSelectionModel _sources;
     private readonly CaptureDeviceChangeMonitor _captureDeviceChanges;
@@ -54,7 +54,7 @@ internal sealed class SwitchSourceDialog : Form
         MaximizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        ClientSize = new Size(480, ExpandedHeight);
+        ClientSize = ExpandedSize;
         BackColor = Bg;
         ForeColor = Fg;
         HandleCreated += (_, _) => DarkTheme.UseDarkTitleBar(this);
@@ -108,6 +108,7 @@ internal sealed class SwitchSourceDialog : Form
         CancelButton = cancel;
         DarkTheme.Apply(this);
         ok.BackColor = AccentDark;
+        DisplayScaling.Apply(this);
 
         RenderCaptureDeviceRow();
 
@@ -245,7 +246,8 @@ internal sealed class SwitchSourceDialog : Form
         RowStyle rowStyle = _grid.RowStyles[_captureDeviceRow];
         rowStyle.SizeType = visible ? SizeType.AutoSize : SizeType.Absolute;
         rowStyle.Height = 0;
-        ClientSize = new Size(480, ExpandedHeight - (visible ? 0 : PickerRowHeight(_captureDeviceCombo)));
+        Size expanded = LogicalToDeviceUnits(ExpandedSize);
+        ClientSize = expanded with { Height = expanded.Height - (visible ? 0 : PickerRowHeight(_captureDeviceCombo)) };
         _grid.ResumeLayout(performLayout: true);
     }
 

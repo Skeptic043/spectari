@@ -110,6 +110,7 @@ internal sealed class SettingsDialog : Form
         CancelButton = cancel;
         DarkTheme.ApplyToDialog(this);
         save.BackColor = AccentDark;
+        DisplayScaling.Apply(this);
 
         _openPort.Click += (_, _) =>
         {

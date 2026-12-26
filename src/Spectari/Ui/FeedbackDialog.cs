@@ -60,6 +60,7 @@ internal sealed class FeedbackDialog : Form
         CancelButton = cancel;
         DarkTheme.ApplyToDialog(this);
         send.BackColor = AccentDark;
+        DisplayScaling.Apply(this);
     }
 
     private void Send()

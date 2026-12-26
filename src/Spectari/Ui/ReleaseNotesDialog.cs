@@ -66,6 +66,7 @@ internal sealed class ReleaseNotesDialog : Form
             });
         }
         DarkTheme.ApplyToDialog(this);
+        DisplayScaling.Apply(this);
     }
 
     private Button AddButton(string text, DialogResult result)
@@ -73,7 +74,8 @@ internal sealed class ReleaseNotesDialog : Form
         var button = new Button
         {
             Text = text, DialogResult = result, AutoSize = true,
-            MinimumSize = new Size(82, 28), Margin = new Padding(6, 0, 0, 0),
+            MinimumSize = LogicalToDeviceUnits(new Size(82, 28)),
+            Margin = new Padding(LogicalToDeviceUnits(6), 0, 0, 0),
         };
         DarkTheme.Style(button);
         _buttons.Controls.Add(button);
@@ -111,8 +113,8 @@ internal sealed class ReleaseNotesDialog : Form
         _notes.SelectionStart = _notes.TextLength;
         _notes.SelectionFont = font;
         _notes.SelectionColor = color ?? Fg;
-        _notes.SelectionIndent = indent;
-        _notes.SelectionHangingIndent = indent == 0 ? 0 : 12;
+        _notes.SelectionIndent = LogicalToDeviceUnits(indent);
+        _notes.SelectionHangingIndent = indent == 0 ? 0 : LogicalToDeviceUnits(12);
         _notes.AppendText(text + "\n");
     }
 }
