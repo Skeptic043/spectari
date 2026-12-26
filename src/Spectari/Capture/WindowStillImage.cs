@@ -45,8 +45,7 @@ internal sealed class WindowStillImage
 
     private static byte[] Read(IntPtr windowHandle, int width, int height)
     {
-        // Physical pixels regardless of the process DPI mode, matching what WGC captures.
-        SetThreadDpiAwarenessContext(PerMonitorAwareV2);
+        using var physicalPixels = PhysicalPixels.Use();
 
         if (!IsWindow(windowHandle))
             throw new InvalidOperationException("the window no longer exists");
@@ -130,7 +129,6 @@ internal sealed class WindowStillImage
     private const uint DisplayAffinityNone = 0x0;
     private const int ExtendedFrameBounds = 9;
     private const int Cloaked = 14;
-    private static readonly IntPtr PerMonitorAwareV2 = new(-4);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct RECT
@@ -139,9 +137,6 @@ internal sealed class WindowStillImage
         public readonly int Width => Right - Left;
         public readonly int Height => Bottom - Top;
     }
-
-    [DllImport("user32.dll")]
-    private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

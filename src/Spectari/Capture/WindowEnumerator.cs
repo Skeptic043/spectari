@@ -27,6 +27,7 @@ public static class WindowEnumerator
     {
         lock (SizeCacheLock)
         {
+            using var physicalPixels = PhysicalPixels.Use();
             var windows = new List<WindowDescription>();
             var seen = new HashSet<WindowIdentity>();
             EnumWindows((hWnd, _) =>

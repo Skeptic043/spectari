@@ -8,6 +8,7 @@ public static class MonitorEnumerator
 {
     public static List<MonitorDescription> GetMonitors()
     {
+        using var physicalPixels = PhysicalPixels.Use();
         var monitors = new List<MonitorDescription>();
         EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero,
             (IntPtr hMonitor, IntPtr _, ref RECT __, IntPtr ___) =>
